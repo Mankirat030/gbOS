@@ -9,7 +9,7 @@ ARCHIVE="$ROOT_DIR/work/buildroot-${BUILDROOT_VERSION}.tar.xz"
 URL="https://buildroot.org/downloads/buildroot-${BUILDROOT_VERSION}.tar.xz"
 
 if [ "$(uname -s)" = "Darwin" ]; then
-  echo "FeatherOS must be built on Linux, WSL2, or Docker." >&2
+  echo "gbOS must be built on Linux, WSL2, or Docker." >&2
   exit 1
 fi
 
@@ -23,15 +23,15 @@ if [ ! -d "$BUILD_DIR" ]; then
 fi
 
 case "$TARGET" in
-  x86_64) DEFCONFIG="featheros-x86_64_defconfig" ;;
-  i386) DEFCONFIG="featheros-minimal_defconfig" ;;
+  x86_64) DEFCONFIG="gbos-x86_64_defconfig" ;;
+  i386) DEFCONFIG="gbos-minimal_defconfig" ;;
   *) echo "Unsupported TARGET=$TARGET; use x86_64 or i386" >&2; exit 2 ;;
 esac
 
 make -C "$BUILD_DIR" O="$BUILD_DIR/output" BR2_EXTERNAL="$ROOT_DIR" "$DEFCONFIG"
 make -C "$BUILD_DIR" O="$BUILD_DIR/output" -j"$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 2)"
 
-IMAGE="$BUILD_DIR/output/images/featheros-x86_64.iso"
+IMAGE="$BUILD_DIR/output/images/gbos-x86_64.iso"
 if [ -f "$IMAGE" ]; then
   echo "Built $IMAGE"
 else
