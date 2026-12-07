@@ -16,10 +16,11 @@ jobs:
         run: |
           chmod +x build.sh
           ./build.sh
+          cp work/buildroot/output/images/rootfs.iso9660 work/buildroot/output/images/gbos-x86_64.iso
 
       - name: Upload gbOS ISO
         uses: actions/upload-artifact@v4
         with:
           name: gbOS-x86_64
-          path: work/buildroot/output/images/*.iso
+          path: work/buildroot/output/images/gbos-x86_64.iso
           if-no-files-found: error
