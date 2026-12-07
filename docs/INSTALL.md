@@ -63,5 +63,7 @@ Press `Ctrl+Alt+F2` to open a recovery console. Press `Ctrl+Alt+F1` to return to
 
 ## 5. Important warning
 
-The current image is a development build. It is suitable for testing from USB. Do not install it over important data until backups, an installer, secure updates, and hardware testing are complete.
+**gbOS is an early-stage development project, not a finished production operating system.** It may have bugs, missing drivers, unstable features, or hardware compatibility problems. In rare cases, it could cause crashes, data loss, or unexpected behavior.
+
+Test it from a spare USB drive or virtual machine first. Back up important files before using it, and do not install it on a computer containing data you cannot replace. You use development builds at your own risk.
 
