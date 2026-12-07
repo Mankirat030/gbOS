@@ -1,4 +1,4 @@
 export PATH=/bin:/sbin:/usr/bin:/usr/sbin
 export EDITOR=vi
 alias ll='ls -alF'
-echo "gbOS — type 'help' for basic commands"
+echo "gbOS — made by Mankirat030 — type 'help' for basic commands"
