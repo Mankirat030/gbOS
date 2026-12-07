@@ -1,5 +1,7 @@
 # gbOS
 
+**Made by Mankirat030**
+
 gbOS is a small Linux distribution starter for old laptops, netbooks, thin clients, and low-power x86 devices.
 
 Design goals:
@@ -29,8 +31,8 @@ TARGET=i386 ./build.sh
 To build inside Docker:
 
 ```sh
-docker build -t featheros-builder .
-docker run --rm -v "$PWD:/src" featheros-builder
+docker build -t gbos-builder .
+docker run --rm -v "$PWD:/src" gbos-builder
 ```
 
 ## Test in QEMU
@@ -44,14 +46,6 @@ Default login is `feather` with no password in the development image. Change thi
 
 ## Hardware target
 
-The default profile is intended for machines with at least 512 MB RAM and a 1 GHz+ x86 CPU. For 256 MB devices, use the console profile in `configs/featheros-minimal_defconfig`, remove the X server packages, and keep only one virtual terminal.
-
-## Project layout
-
-- `build.sh` — reproducible Buildroot build entry point
-- `configs/` — Buildroot configuration
-- `overlay/` — files copied into the target root filesystem
-- `Dockerfile` — portable build environment
-- `work/` — generated build output; safe to delete and regenerate
+The default profile is intended for machines with at least 512 MB RAM and a 1 GHz+ x86 CPU. For 256 MB devices, use the console profile in `configs/featheros-minimal_defconfig`.
 
 This is a foundation rather than a finished commercial distribution. Hardware testing, signed updates, installer work, and a security review are still needed before production use.
