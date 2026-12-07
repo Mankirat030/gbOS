@@ -1,0 +1,11 @@
+FEATHER_INIT_VERSION = 1.0
+FEATHER_INIT_SITE = $(BR2_EXTERNAL_FEATHEROS_PATH)/package/feather-init
+FEATHER_INIT_SITE_METHOD = local
+FEATHER_INIT_LICENSE = MIT
+FEATHER_INIT_INSTALL_TARGET = YES
+
+define FEATHER_INIT_INSTALL_TARGET_CMDS
+    $(INSTALL) -D -m 0755 $(@D)/S99feather-init $(TARGET_DIR)/etc/init.d/S99feather-init
+endef
+
+$(eval $(generic-package))
