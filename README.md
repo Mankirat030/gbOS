@@ -1,5 +1,7 @@
 # gbOS
 
+![gbOS logo](assets/gbos-logo.svg)
+
 **Made by Mankirat030**
 
 gbOS is a small Linux distribution starter for old laptops, netbooks, thin clients, and low-power x86 devices.
