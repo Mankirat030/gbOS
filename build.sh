@@ -23,8 +23,8 @@ if [ ! -d "$BUILD_DIR" ]; then
 fi
 
 case "$TARGET" in
-  x86_64) DEFCONFIG="gbos-x86_64_defconfig" ;;
-  i386) DEFCONFIG="gbos-minimal_defconfig" ;;
+  x86_64) DEFCONFIG="featheros-x86_64_defconfig" ;;
+  i386) DEFCONFIG="featheros-minimal_defconfig" ;;
   *) echo "Unsupported TARGET=$TARGET; use x86_64 or i386" >&2; exit 2 ;;
 esac
 
