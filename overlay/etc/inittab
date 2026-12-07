@@ -1,0 +1,4 @@
+::sysinit:/etc/init.d/rcS
+tty1::respawn:/sbin/getty -L tty1 115200 linux
+tty2::respawn:/sbin/getty -L tty2 115200 linux
+::ctrlaltdel:/sbin/reboot
