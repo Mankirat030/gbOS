@@ -1,0 +1,3 @@
+config BR2_PACKAGE_GBOS_INIT
+    bool "gbos-init"
+    default y
