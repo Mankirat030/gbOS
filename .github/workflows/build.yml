@@ -1,0 +1,25 @@
+name: Build gbOS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out gbOS
+        uses: actions/checkout@v4
+
+      - name: Build bootable ISO
+        run: |
+          chmod +x build.sh
+          ./build.sh
+
+      - name: Upload gbOS ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: gbOS-x86_64
+          path: work/buildroot/output/images/*.iso
+          if-no-files-found: error
