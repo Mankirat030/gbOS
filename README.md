@@ -24,3 +24,9 @@ The default profile is intended for machines with at least 512 MB RAM and a 1 GH
 
 - [Installation guide](docs/INSTALL.md)
 - [Features and user guide](docs/FEATURES.md)
+
+## Development status and safety
+
+gbOS is an early-stage development project, not a finished production operating system. It may contain bugs, missing drivers, unstable features, or compatibility problems that could cause crashes, data loss, or unexpected behavior on your computer.
+
+Test gbOS from a spare USB drive or virtual machine first. Back up important files before booting or installing it, and do not use it on a computer containing data you cannot replace. You use development builds at your own risk.
