@@ -1,0 +1,3 @@
+config BR2_PACKAGE_FEATHER_INIT
+    bool "feather-init"
+    default y
