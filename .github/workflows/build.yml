@@ -7,20 +7,24 @@ on:
 
 jobs:
   build:
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [x86_64, i386]
     runs-on: ubuntu-24.04
     steps:
       - name: Check out gbOS
         uses: actions/checkout@v4
 
-      - name: Build bootable ISO
+      - name: Build ${{ matrix.target }} ISO
         run: |
           chmod +x build.sh
-          ./build.sh
-          cp work/buildroot/output/images/rootfs.iso9660 work/buildroot/output/images/gbos-x86_64.iso
+          TARGET=${{ matrix.target }} ./build.sh
+          cp work/buildroot/output/images/rootfs.iso9660 work/buildroot/output/images/gbos-${{ matrix.target }}.iso
 
-      - name: Upload gbOS ISO
+      - name: Upload ${{ matrix.target }} ISO
         uses: actions/upload-artifact@v4
         with:
-          name: gbOS-x86_64
-          path: work/buildroot/output/images/gbos-x86_64.iso
+          name: gbOS-${{ matrix.target }}
+          path: work/buildroot/output/images/gbos-${{ matrix.target }}.iso
           if-no-files-found: error
